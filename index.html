@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instant Exterior Cleaning Quote | Brightside Exterior Wash (demo)</title>
+  <meta name="description" content="Measure your driveway, house and deck on a satellite map and get an instant, itemized pressure washing quote. Demo tool.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b6bcb'/%3E%3Cpath d='M16 6c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="vendor/leaflet-geoman.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path d="M16 6c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/></svg>
+      </span>
+      <div>
+        <div class="brand-name" id="brandName"></div>
+        <div class="brand-tag" id="brandTag"></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="demo-pill">Demo</span>
+      <a class="phone" id="brandPhone" href="#"></a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-wrap">
+      <form class="search" id="searchForm" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Enter a property address" aria-label="Property address">
+        <button type="submit">Find</button>
+        <ul class="search-results" id="searchResults" hidden></ul>
+      </form>
+      <div id="map" aria-label="Satellite map"></div>
+      <div class="draw-banner" id="drawBanner" hidden>
+        <span id="drawHint">Click each corner of the surface. Click the first point to finish.</span>
+        <button type="button" id="undoPoint" class="ghost">Undo point</button>
+        <button type="button" id="finishShape">Finish</button>
+        <button type="button" id="cancelDraw" class="ghost">Cancel</button>
+      </div>
+      <label class="labels-toggle"><input type="checkbox" id="labelsToggle" checked> Street labels</label>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-scroll">
+        <div class="step">
+          <h2><span class="num">1</span> Measure the property</h2>
+          <p class="muted">Find the address, then trace each surface you want cleaned.</p>
+          <div class="add-buttons" id="addButtons"></div>
+        </div>
+
+        <div class="step">
+          <h2><span class="num">2</span> Choose services</h2>
+          <div id="surfaceList" class="surface-list"></div>
+          <p id="emptyState" class="empty">No surfaces yet. Use the buttons above to trace a driveway, house or deck.</p>
+        </div>
+
+        <div class="step">
+          <h2><span class="num">3</span> Your estimate</h2>
+          <div id="summary" class="summary"></div>
+          <button type="button" id="openQuote" class="primary wide" disabled>View itemized quote</button>
+          <button type="button" id="resetAll" class="link">Start over</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Printable quote -->
+  <div class="quote-backdrop" id="quoteBackdrop" hidden>
+    <div class="quote" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+      <div class="quote-actions no-print">
+        <button type="button" id="printQuote" class="primary">Print / Save PDF</button>
+        <button type="button" id="closeQuote" class="ghost">Close</button>
+      </div>
+      <div class="quote-head">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path d="M16 6c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/></svg>
+          </span>
+          <div>
+            <div class="brand-name" data-brand="name"></div>
+            <div class="brand-tag" data-brand="contact"></div>
+          </div>
+        </div>
+        <div class="quote-meta">
+          <h1 id="quoteTitle">Estimate</h1>
+          <div id="quoteMeta"></div>
+        </div>
+      </div>
+      <div class="customer">
+        <label>Prepared for <input id="custName" placeholder="Customer name"></label>
+        <label>Property <input id="custAddress" placeholder="Property address"></label>
+      </div>
+      <table class="lines">
+        <thead><tr><th>Service</th><th class="r">Measured</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+        <tbody id="quoteLines"></tbody>
+        <tfoot id="quoteTotals"></tfoot>
+      </table>
+      <ul class="notes" id="quoteNotes"></ul>
+      <p class="fineprint">Sample estimate from a demo tool. Brightside Exterior Wash is a fictional business.</p>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/leaflet-geoman.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
