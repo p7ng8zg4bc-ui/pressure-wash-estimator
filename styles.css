@@ -152,3 +152,4 @@ input, select { font: inherit; color: inherit; }
   .customer input { border-bottom-color: transparent; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.demo-btn { border-style: dashed; color: var(--primary); }

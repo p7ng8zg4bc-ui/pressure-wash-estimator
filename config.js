@@ -26,10 +26,26 @@ window.ESTIMATOR_CONFIG = {
   },
 
   map: {
-    // Demo start point (a public, non-residential property).
-    center: [28.538336, -81.379234],
-    zoom: 19,
+    // Demo start point: a city-owned historic house museum (not a private home).
+    center: [28.60300, -81.35022],
+    zoom: 20,
     searchCountry: "us"
+  },
+
+  // Sample job shown by the "Load sample job" button and by ?demo in the URL.
+  demoJob: {
+    center: [28.60300, -81.35022],
+    zoom: 20,
+    customer: { name: "Jordan Sample", address: "Sample property, Winter Park, FL" },
+    surfaces: [
+      { type: "house", name: "Main house", options: { stories: "2", pitch: "standard" },
+        services: { siding: true, roof: true },
+        pts: [[28.6031495, -81.3503186], [28.6031495, -81.3502166], [28.603086, -81.3502166], [28.603086, -81.3502435], [28.6030459, -81.3502435], [28.6030459, -81.3501275], [28.6029211, -81.3501275], [28.6029211, -81.3501985], [28.6028328, -81.3501985], [28.6028328, -81.3503139], [28.6029682, -81.3503139], [28.6029682, -81.3503561], [28.6030389, -81.3503561], [28.6030389, -81.3502985], [28.603086, -81.3502985], [28.603086, -81.3503186]] },
+      { type: "concrete", name: "Motor court", services: { wash: true, stain: true },
+        pts: [[28.6030212, -81.3499464], [28.6030212, -81.3498545], [28.6029741, -81.3498545], [28.6029741, -81.3499464]] },
+      { type: "concrete", name: "Courtyard patio", services: { wash: true, stain: false },
+        pts: [[28.6029211, -81.3501985], [28.6029211, -81.3501027], [28.602821, -81.3501027], [28.602821, -81.3501985]] }
+    ]
   },
 
   activeTrade: "pressure-washing",

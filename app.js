@@ -143,8 +143,8 @@
       }));
     } catch (e) { /* storage unavailable */ }
   }
-  function load() {
-    var raw; try { raw = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { raw = null; }
+  function load(raw) {
+    if (!raw) { try { raw = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { raw = null; } }
     if (!raw) return false;
     if (raw.view) map.setView(raw.view.c, raw.view.z);
     if (raw.customer) { $("custName").value = raw.customer.name || ""; $("custAddress").value = raw.customer.address || ""; }
@@ -385,12 +385,21 @@
   $("quoteBackdrop").addEventListener("click", function (e) { if (e.target === e.currentTarget) $("quoteBackdrop").hidden = true; });
   $("printQuote").addEventListener("click", function () { window.print(); });
   ["custName", "custAddress"].forEach(function (id) { $(id).addEventListener("change", save); });
-  $("resetAll").addEventListener("click", function () {
+  function clearAll() {
     surfaces.slice().forEach(function (s) { map.removeLayer(s.layer); });
     surfaces = []; selectedUid = null; quoteNo = null;
     $("custName").value = ""; $("custAddress").value = "";
+  }
+  $("resetAll").addEventListener("click", function () { clearAll(); render(); });
+  function loadDemo() {
+    var d = CFG.demoJob; if (!d) return;
+    clearAll();
+    load({ view: { c: d.center, z: d.zoom }, customer: d.customer, surfaces: d.surfaces });
     render();
-  });
+  }
+  if (CFG.demoJob) {
+    $("addButtons").appendChild(el("button", { type: "button", class: "add-btn demo-btn", text: "Load sample job", onclick: loadDemo }));
+  }
 
   /* ---------- Address search (OpenStreetMap Nominatim) ---------- */
   var results = $("searchResults");
@@ -436,7 +445,8 @@
   map.on("moveend", save);
 
   /* ---------- Start ---------- */
-  load();
+  if (/[?&]demo\b/.test(location.search) && CFG.demoJob) { load({ view: { c: CFG.demoJob.center, z: CFG.demoJob.zoom }, customer: CFG.demoJob.customer, surfaces: CFG.demoJob.surfaces }); }
+  else load();
   // Optional deep link: ?at=lat,lng,zoom
   var at = new URLSearchParams(location.search).get("at");
   if (at) {
