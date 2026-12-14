@@ -5,8 +5,14 @@ A customer or contractor finds a property on a satellite map, traces the surface
 print or save as a PDF.
 
 **Live demo:** https://p7ng8zg4bc-ui.github.io/pressure-wash-estimator/
+**Sample job pre-loaded:** https://p7ng8zg4bc-ui.github.io/pressure-wash-estimator/?demo
 
-"Brightside Exterior Wash" is a fictional business. Prices are sample values.
+![Estimator with a traced sample property](docs/screenshot-estimate.png)
+
+![Itemized quote](docs/screenshot-quote.png)
+
+"Brightside Exterior Wash" is a fictional business. Prices are sample values. The sample job is traced on a
+city-owned historic house museum, not a private home.
 
 ## What it does
 - Address search (OpenStreetMap Nominatim) and Esri satellite imagery. No API keys.
