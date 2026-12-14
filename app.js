@@ -401,8 +401,22 @@
     results.hidden = false;
     results.innerHTML = "<li class='muted'>Searching…</li>";
     var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=" + encodeURIComponent(CFG.map.searchCountry) + "&q=" + encodeURIComponent(q);
+    // Nominatim first; Photon (also OpenStreetMap data) as a fallback.
+    function photon() {
+      var c = map.getCenter();
+      return fetch("https://photon.komoot.io/api/?limit=5&lat=" + c.lat + "&lon=" + c.lng + "&q=" + encodeURIComponent(q))
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (g) {
+          return g.features.map(function (f) {
+            var pr = f.properties;
+            var name = [pr.name, [pr.housenumber, pr.street].filter(Boolean).join(" "), pr.city, pr.state, pr.postcode].filter(Boolean).join(", ");
+            return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], display_name: name };
+          });
+        });
+    }
     fetch(url, { headers: { "Accept": "application/json" } })
-      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(photon)
       .then(function (data) {
         results.innerHTML = "";
         if (!data.length) { results.appendChild(el("li", { class: "muted", text: "No matches. Try adding the city and state." })); return; }
@@ -423,5 +437,11 @@
 
   /* ---------- Start ---------- */
   load();
+  // Optional deep link: ?at=lat,lng,zoom
+  var at = new URLSearchParams(location.search).get("at");
+  if (at) {
+    var a = at.split(",").map(Number);
+    if (a.length >= 2 && a.every(isFinite)) map.setView([a[0], a[1]], a[2] || 20);
+  }
   render();
 })();
