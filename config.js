@@ -27,14 +27,14 @@ window.ESTIMATOR_CONFIG = {
 
   map: {
     // Demo start point: a city-owned historic house museum (not a private home).
-    center: [28.6031036, -81.3501529],
+    center: [28.6032836, -81.3501529],
     zoom: 20,
     searchCountry: "us"
   },
 
   // Sample job shown by the "Load sample job" button and by ?demo in the URL.
   demoJob: {
-    center: [28.6031036, -81.3501529],
+    center: [28.6032836, -81.3501529],
     zoom: 20,
     customer: { name: "Jordan Sample", address: "Sample property, Winter Park, FL" },
     surfaces: [
